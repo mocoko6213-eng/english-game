@@ -3,244 +3,344 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>黃毛衣與眼鏡仔日常｜情侶英文 5 題挑戰</title>
+<meta name="theme-color" content="#182238">
+<meta name="description" content="黃毛衣與眼鏡仔日常：免登入情侶英文小挑戰。">
+<title>黃毛衣與眼鏡仔日常｜情侶英文挑戰</title>
 <style>
-:root{
-  --navy:#23345b;--cream:#fff8e8;--card:#fffdf7;--border:#edd79c;
-  --green-dark:#247a2a;--muted:#5a6b8c;
-}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;height:100%;background:#182238;font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;overflow:hidden}
-body{display:flex;align-items:center;justify-content:center}
-.app{position:relative;width:100%;height:100%;max-width:440px;max-height:920px;background:var(--cream);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.45)}
-@media(min-width:460px){.app{border-radius:28px;height:94vh}}
-.sound-btn{position:absolute;top:16px;right:16px;z-index:50;width:46px;height:46px;border-radius:50%;border:3px solid #fff;background:rgba(35,52,91,.82);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25)}
-.screen{position:absolute;inset:0;display:flex;flex-direction:column;transition:opacity .25s ease}
-.screen.hidden{display:none!important}
-#cover-screen{background:url("cover.jpg") center/cover no-repeat #23345b;justify-content:flex-end;align-items:center;padding:0 24px 44px;z-index:10}
-.start-btn{width:82%;max-width:290px;padding:16px 24px;font-size:24px;font-weight:900;letter-spacing:2px;color:#fff;background:linear-gradient(180deg,#5ad44e 0%,#2ea335 100%);border:4px solid #fff;border-radius:999px;cursor:pointer;box-shadow:0 8px 0 var(--green-dark),0 14px 28px rgba(0,0,0,.35);text-shadow:0 2px 4px rgba(0,0,0,.28)}
-.start-btn:active{transform:translateY(5px);box-shadow:0 3px 0 var(--green-dark)}
-.cover-hint{margin-top:14px;padding:5px 14px;border-radius:999px;background:rgba(255,255,255,.9);color:var(--navy);font-size:13px;font-weight:800}
-#game-screen{background:linear-gradient(180deg,#fff3d4 0%,#fffdf8 100%);padding:16px 16px 18px;overflow-y:auto;z-index:20}
-.topbar{display:flex;align-items:center;gap:10px;padding-right:52px;margin-bottom:10px}
-.badge{background:var(--navy);color:#fff;font-size:13px;font-weight:800;padding:6px 12px;border-radius:999px}
-.coin-pill{background:#ffe9ac;border:2px solid #f0cb6d;color:var(--navy);font-size:13px;font-weight:900;padding:5px 12px;border-radius:999px}
-.progress{height:10px;background:#f0e2bd;border-radius:999px;overflow:hidden;margin-bottom:12px}
-.progress-bar{height:100%;width:20%;background:linear-gradient(90deg,#ffb84d,#ff7a59);transition:width .3s ease}
-.scene-card{position:relative;width:100%;aspect-ratio:4/3;border-radius:22px;overflow:hidden;border:4px solid #fff;box-shadow:0 8px 20px rgba(35,52,91,.14);background:#f7e8c4;margin-bottom:12px}
+html,body{margin:0;padding:0;min-height:100%;background:#182238;font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}
+body{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+button{font:inherit}
+button:focus-visible{outline:3px solid #ff922b;outline-offset:3px}
+.app{position:relative;width:100%;height:100vh;height:100dvh;max-width:440px;max-height:920px;background:#fff8e8;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45);isolation:isolate}
+@media(min-width:460px){.app{height:94vh;height:94dvh;border-radius:28px}}
+.sound-btn{position:absolute;top:calc(16px + env(safe-area-inset-top));right:16px;z-index:99;width:46px;height:46px;border-radius:50%;border:3px solid #fff;background:rgba(35,52,91,.88);color:#fff;font-size:21px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.welcome-mask{position:absolute;inset:0;z-index:120;background:rgba(24,34,56,.45);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:20px;transition:opacity .35s ease}
+.welcome-mask.fade-out{opacity:0;pointer-events:none}
+.welcome-card{width:100%;max-width:336px;background:linear-gradient(180deg,#fffef9 0%,#fff6e3 100%);border:4px solid #fff;border-radius:32px;padding:30px 24px 26px;text-align:center;box-shadow:0 20px 48px rgba(18,28,48,.34),inset 0 2px 0 rgba(255,255,255,.9)}
+.welcome-emoji{font-size:40px;line-height:1;margin-bottom:14px;filter:drop-shadow(0 4px 6px rgba(240,140,43,.2))}
+.welcome-title-top{font-size:16px;font-weight:800;color:#7a6a58;letter-spacing:2px;margin:0 0 6px}
+.welcome-title{font-size:clamp(18px,5vw,22px);font-weight:900;color:#23345b;letter-spacing:1px;line-height:1.35;margin:0 0 12px;white-space:normal}
+.welcome-sub{font-size:14px;font-weight:700;color:#6c7a93;letter-spacing:.5px;margin:0 0 24px}
+.welcome-btn{width:100%;padding:15px 20px;font-size:19px;font-weight:900;letter-spacing:2px;color:#fff;background:linear-gradient(180deg,#ffc556 0%,#ff922b 100%);border:3px solid #fff;border-radius:999px;cursor:pointer;text-shadow:0 2px 3px rgba(179,82,0,.35);box-shadow:0 7px 0 #d96b14,0 12px 24px rgba(240,140,43,.4),inset 0 3px 6px rgba(255,255,255,.55);animation:softPulse 2.4s ease-in-out infinite}
+.welcome-btn:active{animation:none;transform:translateY(4px) scale(.98);box-shadow:0 3px 0 #d96b14,0 6px 12px rgba(240,140,43,.3)}
+@keyframes softPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column}
+.hidden{display:none!important}
+#cover-screen{background:linear-gradient(180deg,rgba(35,52,91,.08),rgba(35,52,91,.35)),url("cover.jpg") center/cover no-repeat #23345b;justify-content:flex-end;align-items:center;padding:0 24px calc(44px + env(safe-area-inset-bottom));z-index:10}
+.start-btn{width:82%;max-width:290px;padding:16px;font-size:24px;font-weight:900;color:#fff;background:linear-gradient(180deg,#5ad44e 0%,#2ea335 100%);border:4px solid #fff;border-radius:999px;cursor:pointer;box-shadow:0 8px 0 #247a2a,0 14px 28px rgba(0,0,0,.35)}
+.start-btn:active{transform:translateY(4px);box-shadow:0 4px 0 #247a2a}
+.cover-hint{margin-top:14px;padding:5px 14px;border-radius:999px;background:rgba(255,255,255,.92);color:#23345b;font-size:13px;font-weight:800;text-align:center}
+#game-screen{background:linear-gradient(180deg,#fff3d4 0%,#fffdf8 100%);padding:calc(16px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;z-index:20}
+.topbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-right:54px;margin-bottom:10px}
+.badge{background:#23345b;color:#fff;font-size:13px;font-weight:800;padding:6px 12px;border-radius:999px}
+.coin-pill{background:#ffe9ac;border:2px solid #f0cb6d;color:#23345b;font-size:13px;font-weight:900;padding:5px 12px;border-radius:999px}
+.progress-wrap{height:9px;background:#f1e5c8;border-radius:99px;overflow:hidden;margin:0 0 12px}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,#ffb347,#ff8b32);border-radius:99px;transition:width .25s ease}
+.scene-card{position:relative;width:100%;aspect-ratio:4/3;max-height:34vh;border-radius:20px;overflow:hidden;border:4px solid #fff;box-shadow:0 8px 20px rgba(35,52,91,.14);margin-bottom:12px;background:#f4dfb2}
 .scene-card img{width:100%;height:100%;object-fit:cover;display:block}
-.scene-tag{position:absolute;bottom:10px;left:10px;background:rgba(35,52,91,.82);color:#fff;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px}
-.q-box{background:var(--card);border:2px solid var(--border);border-radius:20px;padding:14px 16px;margin-bottom:12px}
-.q-en{font-size:21px;font-weight:900;color:var(--navy);line-height:1.35;margin:0 0 6px}
-.q-zh{font-size:14px;font-weight:700;color:var(--muted);margin:0}
-.blank{display:inline-block;min-width:74px;padding:0 8px;border-bottom:3px solid #ff8c42;color:#e0621b;text-align:center}
+.scene-tag{position:absolute;bottom:10px;left:10px;background:rgba(35,52,91,.85);color:#fff;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;max-width:calc(100% - 20px)}
+.q-box{background:#fff;border:2px solid #edd79c;border-radius:18px;padding:14px;margin-bottom:12px}
+.q-en{font-size:21px;font-weight:900;color:#23345b;margin:0 0 6px;line-height:1.35}
+.q-zh{font-size:14px;font-weight:700;color:#5a6b8c;margin:0;line-height:1.5}
 .options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.opt{font:inherit;font-size:16px;font-weight:800;color:var(--navy);background:#fff;border:2.5px solid #e6d39f;border-radius:16px;padding:13px 10px;cursor:pointer;box-shadow:0 3px 0 #e6d39f}
-.opt.correct{background:#dff7e1;border-color:#34a853;color:#146c2e}
-.opt.wrong{background:#fde4e4;border-color:#e05252;color:#9b1c1c}
-.tip-card{background:#fff8dc;border:2.5px solid #f0cb6d;border-radius:18px;padding:13px 14px;margin-top:4px}
-.tip-card.hidden{display:none}
-.tip-title{font-size:14px;font-weight:900;color:var(--navy);margin:0 0 4px}
-.tip-text{font-size:13.5px;font-weight:700;color:#4a5568;line-height:1.5;margin:0 0 10px}
-.next-btn{width:100%;padding:13px;font-size:17px;font-weight:900;color:#fff;background:var(--navy);border:none;border-radius:14px;cursor:pointer}
-#result-screen{background:linear-gradient(180deg,#fff3d4 0%,#ffe7b0 100%);align-items:center;justify-content:center;padding:24px;text-align:center;z-index:30}
-.result-card{width:100%;background:#fffdf7;border:4px solid #fff;border-radius:28px;padding:26px 20px;box-shadow:0 12px 30px rgba(35,52,91,.16)}
-.res-emoji{font-size:52px;margin-bottom:6px}
-.res-title{font-size:24px;font-weight:900;color:var(--navy);margin:0 0 6px}
-.res-score{font-size:40px;font-weight:900;color:#e0621b;margin:4px 0 8px}
-.res-desc{font-size:15px;font-weight:700;color:var(--muted);line-height:1.55;margin:0 0 18px}
-.res-btn{width:100%;padding:14px;margin-top:10px;font-size:17px;font-weight:900;border-radius:16px;border:none;cursor:pointer}
-.btn-copy{background:#ff8fa3;color:#fff;box-shadow:0 4px 0 #d9647a}
-.btn-replay{background:var(--navy);color:#fff;box-shadow:0 4px 0 #15213d}
-.toast{font-size:13px;font-weight:800;color:#1b7a43;min-height:18px;margin-top:8px}
+.opt{font-size:16px;font-weight:800;color:#23345b;background:#fff;border:2.5px solid #e6d39f;border-radius:14px;padding:14px 8px;cursor:pointer;box-shadow:0 3px 0 #e6d39f;min-height:50px}
+.opt:disabled{cursor:default;opacity:1}
+.opt.correct{background:#dff7e1;border-color:#34a853;color:#146c2e;box-shadow:0 3px 0 #9bd6a5}
+.opt.wrong{background:#fde4e4;border-color:#e05252;color:#9b1c1c;box-shadow:0 3px 0 #e9aaaa}
+.tip-card{background:#fff8dc;border:2.5px solid #f0cb6d;border-radius:16px;padding:12px;line-height:1.5}
+.next-btn{width:100%;padding:12px;font-size:17px;font-weight:900;color:#fff;background:#23345b;border:none;border-radius:12px;cursor:pointer;margin-top:8px}
+#result-screen{background:linear-gradient(180deg,#fff3d4 0%,#ffe7b0 100%);align-items:center;justify-content:center;padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));text-align:center;z-index:30;overflow-y:auto}
+.result-card{width:100%;background:#fff;border:4px solid #fff;border-radius:26px;padding:26px 20px;box-shadow:0 12px 30px rgba(35,52,91,.16)}
+.res-btn{width:100%;padding:14px;margin-top:10px;font-size:17px;font-weight:900;border-radius:14px;border:none;cursor:pointer;color:#fff}
+.result-meta{font-size:14px;color:#6c7a93;font-weight:800;margin:8px 0}
+.small-note{font-size:11px;color:#8a8f9c;margin-top:12px;line-height:1.5}
+@media(max-height:700px){.scene-card{aspect-ratio:16/9;max-height:25vh}.q-box{padding:10px;margin-bottom:8px}.q-en{font-size:19px}.opt{padding:10px 6px;min-height:44px}#game-screen{padding-top:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
 <div class="app">
-  <button id="soundBtn" class="sound-btn" type="button" aria-label="音樂與音效開關">🔇</button>
+  <div id="welcome-mask" class="welcome-mask">
+    <div class="welcome-card" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+      <div class="welcome-emoji" aria-hidden="true">💛✨</div>
+      <p class="welcome-title-top">歡迎來到</p>
+      <h2 class="welcome-title" id="welcomeTitle">黃毛衣與眼鏡仔的小天地</h2>
+      <p class="welcome-sub">開啟可愛配樂，一起邊聽邊玩♪</p>
+      <button class="welcome-btn" type="button" onclick="enterHome()">🎵 開始同樂</button>
+    </div>
+  </div>
 
-  <section id="cover-screen" class="screen">
-    <button id="startBtn" class="start-btn" type="button">開始遊戲</button>
-    <div class="cover-hint">免登入・直接玩 5 題情侶英文</div>
-  </section>
+  <button id="soundBtn" class="sound-btn" type="button" onclick="toggleAudio()" aria-label="播放背景音樂" title="播放／暫停音樂">🔇</button>
 
-  <section id="game-screen" class="screen hidden">
+  <div id="cover-screen" class="screen">
+    <button class="start-btn" type="button" onclick="startGame()">開始遊戲</button>
+    <div class="cover-hint">免登入・隨機挑戰 5 題情侶英文</div>
+  </div>
+
+  <div id="game-screen" class="screen hidden" aria-live="polite">
     <div class="topbar">
       <div class="badge" id="qCounter">第 1 / 5 題</div>
       <div class="coin-pill">💛 幸福幣 <span id="coinNum">0</span></div>
     </div>
-    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="progress-wrap" role="progressbar" aria-label="答題進度" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="progressTrack"><div class="progress-bar" id="progressBar"></div></div>
     <div class="scene-card">
-      <img id="qImg" src="q1.jpg" alt="情侶日常情境圖">
-      <div class="scene-tag" id="qTag">情境 1</div>
+      <img id="qImg" src="q1.jpg" alt="情境圖" onerror="this.style.visibility='hidden'">
+      <div class="scene-tag" id="qTag"></div>
     </div>
     <div class="q-box">
       <p class="q-en" id="qEn"></p>
       <p class="q-zh" id="qZh"></p>
     </div>
     <div class="options" id="options"></div>
-    <div class="tip-card hidden" id="tipCard">
-      <p class="tip-title" id="tipTitle"></p>
-      <p class="tip-text" id="tipText"></p>
-      <button class="next-btn" id="nextBtn" type="button">下一題 ➜</button>
+    <div class="tip-card hidden" id="tipCard" aria-live="polite">
+      <div id="tipTitle" style="font-weight:900;color:#23345b"></div>
+      <div id="tipText" style="font-size:14px;color:#4a5568;margin-top:4px"></div>
+      <button class="next-btn" id="nextBtn" type="button" onclick="nextQ()">下一題 ➜</button>
     </div>
-  </section>
+  </div>
 
-  <section id="result-screen" class="screen hidden">
+  <div id="result-screen" class="screen hidden">
     <div class="result-card">
-      <div class="res-emoji" id="resEmoji">🏆</div>
-      <h2 class="res-title" id="resTitle">默契滿分情侶！</h2>
-      <div class="res-score" id="resScore">5 / 5</div>
-      <p class="res-desc" id="resDesc"></p>
-      <button class="res-btn btn-copy" id="copyBtn" type="button">📋 一鍵複製戰績去留言區</button>
-      <button class="res-btn btn-replay" id="replayBtn" type="button">🔄 再玩一次</button>
-      <div class="toast" id="copyToast"></div>
+      <div id="resEmoji" style="font-size:50px" aria-hidden="true">👑</div>
+      <h2 id="resTitle" style="color:#23345b;margin:8px 0"></h2>
+      <div id="resScore" style="font-size:38px;font-weight:900;color:#e0621b"></div>
+      <p id="resDesc" style="color:#5a6b8c;font-weight:700"></p>
+      <div class="result-meta" id="bestScore"></div>
+      <button class="res-btn" type="button" style="background:#ff8fa3" onclick="shareResult()">📤 分享我的戰績</button>
+      <button class="res-btn" type="button" style="background:#23345b" onclick="startGame()">🔄 再玩一次</button>
+      <button class="res-btn" type="button" style="background:#6c7a93" onclick="goHome()">回到首頁</button>
+      <div id="copyToast" style="color:#1b7a43;font-weight:800;margin-top:8px" role="status"></div>
+      <div class="small-note">最高分只儲存在目前這台裝置的瀏覽器中。</div>
     </div>
-  </section>
+  </div>
 </div>
 
-<audio id="bgm" src="bgm.mp3" loop preload="auto"></audio>
+<audio id="bgm" src="bgm.mp3" loop preload="none"></audio>
 
 <script>
-window.addEventListener("DOMContentLoaded", function() {
-  var QUESTIONS = [
-    { img: "q1.jpg", tag: "臥室・搶棉被大戰", en: "Don't ___ the blanket!", zh: "別把棉被整個霸佔過去啦！", options: ["hog", "dog", "eat", "drop"], answer: "hog", tip: "「hog」除了指豬，當動詞就是「獨佔、霸佔不分享」！" },
-    { img: "q2.jpg", tag: "廚房・半夜偷吃消夜", en: "Did you ___ the last piece of cake?", zh: "最後一塊蛋糕是不是你偷吃掉了？", options: ["sleep", "finish", "jump", "close"], answer: "finish", tip: "英文問「是不是你把東西吃光了」，最道地的動詞就是 finish！" },
-    { img: "q3.jpg", tag: "水槽前・猜拳決定誰洗碗", en: "It's your ___ to do the dishes.", zh: "今天輪到你洗碗囉。", options: ["turn", "shoe", "song", "time"], answer: "turn", tip: "「It's your turn!」代表「輪到你了」，超級實用！" },
-    { img: "q4.jpg", tag: "公園・幫另一半拍照", en: "Can you take one more? I wasn't ___.", zh: "可以再拍一張嗎？我剛剛還沒準備好。", options: ["loud", "ready", "heavy", "tall"], answer: "ready", tip: "拍照沒準備好，說「I wasn't ready!」就能名正言順重拍！" },
-    { img: "q5.jpg", tag: "客廳・跨年一起看煙火", en: "I'm so glad I can ___ this year with you.", zh: "很開心今年能跟你一起度過。", options: ["spend", "buy", "wash", "fix"], answer: "spend", tip: "「spend」除了花錢，還代表「度過時間」。" }
-  ];
+'use strict';
+const QUESTIONS = [
+  { img:'q1.jpg', tag:'臥室・搶棉被大戰', en:"Don't ___ the blanket!", zh:'別把棉被整個霸佔過去啦！', opts:['hog','dog','eat','drop'], ans:'hog', tip:'hog 除了指豬，當動詞就是「獨佔、霸佔不分享」！' },
+  { img:'q2.jpg', tag:'廚房・半夜偷吃宵夜', en:'Did you ___ the last piece of cake?', zh:'最後一塊蛋糕是不是你偷吃掉了？', opts:['sleep','finish','jump','close'], ans:'finish', tip:'finish 在這裡表示「吃完、用完」。例如：Did you finish your dinner?' },
+  { img:'q3.jpg', tag:'水槽前・猜拳決定誰洗碗', en:"It's your ___ to do the dishes.", zh:'今天輪到你洗碗囉。', opts:['turn','shoe','song','time'], ans:'turn', tip:"It's your turn! 代表「輪到你了」，是非常實用的日常說法。" },
+  { img:'q4.jpg', tag:'公園・幫另一半拍照', en:"Can you take one more? I wasn't ___.", zh:'可以再拍一張嗎？我剛剛還沒準備好。', opts:['loud','ready','heavy','tall'], ans:'ready', tip:"拍照時還沒準備好，可以說：I wasn't ready!" },
+  { img:'q5.jpg', tag:'客廳・跨年一起看煙火', en:"I'm so glad I get to spend this year with you.", zh:'很高興今年能和你一起度過。', opts:['spend','buy','wash','fix'], ans:'spend', tip:'spend time with someone，表示「與某人共度時光」。' }
+];
 
-  var $ = function(id) { return document.getElementById(id); };
-  var bgm = $("bgm");
-  var idx = 0, score = 0, coins = 0, muted = true, ac = null;
+const TOTAL_QUESTIONS = QUESTIONS.length;
+let questionOrder = [];
+let idx = 0;
+let score = 0;
+let coins = 0;
+let answered = false;
+let audioPlaying = false;
 
-  function playTone(freq, dur) {
-    if (muted) return;
-    try {
-      if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
-      if (ac.state === "suspended") ac.resume();
-      var o = ac.createOscillator(), g = ac.createGain();
-      o.type = "triangle"; o.frequency.value = freq;
-      g.gain.setValueAtTime(0.15, ac.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + dur);
-      o.connect(g); g.connect(ac.destination);
-      o.start(); o.stop(ac.currentTime + dur + 0.02);
-    } catch (e) {}
+const $ = id => document.getElementById(id);
+const bgm = $('bgm');
+const soundBtn = $('soundBtn');
+
+function shuffle(array) {
+  const copy = array.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
   }
+  return copy;
+}
 
-  function toggleSound(forceOn) {
-    if (forceOn) muted = false;
-    else muted = !muted;
-    $("soundBtn").textContent = muted ? "🔇" : "🔊";
-    if (bgm) {
-      bgm.muted = muted;
-      bgm.volume = 0.25;
-      if (!muted) {
-        var p = bgm.play();
-        if (p && p.catch) p.catch(function(){});
-      }
-    }
+function setAudioUI(isPlaying) {
+  audioPlaying = isPlaying;
+  soundBtn.textContent = isPlaying ? '🔊' : '🔇';
+  soundBtn.setAttribute('aria-label', isPlaying ? '暫停背景音樂' : '播放背景音樂');
+}
+
+async function playBgm() {
+  try {
+    bgm.volume = 0.3;
+    await bgm.play();
+    setAudioUI(true);
+  } catch (error) {
+    setAudioUI(false);
+    $('copyToast').textContent = '音樂暫時無法播放，請確認 bgm.mp3 是否存在。';
   }
+}
 
-  function renderQuestion() {
-    var q = QUESTIONS[idx];
-    $("qCounter").textContent = "第 " + (idx + 1) + " / " + QUESTIONS.length + " 題";
-    $("progressBar").style.width = (((idx + 1) / QUESTIONS.length) * 100) + "%";
-    $("qImg").src = q.img;
-    $("qTag").textContent = q.tag;
-    $("qEn").innerHTML = q.en.replace("___", '<span class="blank" id="blankSlot">___</span>');
-    $("qZh").textContent = q.zh;
-    $("tipCard").classList.add("hidden");
-    $("nextBtn").textContent = idx === QUESTIONS.length - 1 ? "看我的戰績 ➜" : "下一題 ➜";
-    var box = $("options");
-    box.innerHTML = "";
-    q.options.forEach(function(opt) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "opt";
-      b.textContent = opt;
-      b.addEventListener("click", function() { choose(b, opt, q); });
-      box.appendChild(b);
-    });
+function enterHome() {
+  playBgm();
+  const mask = $('welcome-mask');
+  mask.classList.add('fade-out');
+  window.setTimeout(() => mask.classList.add('hidden'), 360);
+}
+
+async function toggleAudio() {
+  if (bgm.paused) {
+    await playBgm();
+  } else {
+    bgm.pause();
+    setAudioUI(false);
   }
+}
 
-  function choose(btn, picked, q) {
-    var all = document.querySelectorAll(".opt");
-    for (var i = 0; i < all.length; i++) all[i].disabled = true;
-    var slot = $("blankSlot");
-    if (slot) slot.textContent = q.answer;
-    if (picked === q.answer) {
-      btn.classList.add("correct");
-      score++; coins += 20;
-      $("coinNum").textContent = coins;
-      $("tipTitle").textContent = "✅ 答對了！幸福幣 +20";
-      playTone(523, 0.12);
-    } else {
-      btn.classList.add("wrong");
-      for (var j = 0; j < all.length; j++) {
-        if (all[j].textContent === q.answer) all[j].classList.add("correct");
-      }
-      $("tipTitle").textContent = "💡 正確答案是：" + q.answer;
-      playTone(260, 0.2);
-    }
-    $("tipText").textContent = q.tip;
-    $("tipCard").classList.remove("hidden");
-  }
+bgm.addEventListener('play', () => setAudioUI(true));
+bgm.addEventListener('pause', () => setAudioUI(false));
+bgm.addEventListener('error', () => setAudioUI(false));
 
-  function showResult() {
-    $("game-screen").classList.add("hidden");
-    $("result-screen").classList.remove("hidden");
-    $("resScore").textContent = score + " / " + QUESTIONS.length;
-    if (score === 5) {
-      $("resEmoji").textContent = "👑";
-      $("resTitle").textContent = "同居英文滿分王！";
-      $("resDesc").textContent = "賺到 " + coins + " 幸福幣！你們是靈魂伴侶等級，快去留言區曬戰績！";
-    } else if (score >= 3) {
-      $("resEmoji").textContent = "🎉";
-      $("resTitle").textContent = "日常默契超讚！";
-      $("resDesc").textContent = "賺到 " + coins + " 幸福幣！再玩一次挑戰全對吧！";
-    } else {
-      $("resEmoji").textContent = "💛";
-      $("resTitle").textContent = "暖心新手情侶！";
-      $("resDesc").textContent = "賺到 " + coins + " 幸福幣！把這 5 句記起來明天就能用囉！";
-    }
-  }
+function startGame() {
+  idx = 0;
+  score = 0;
+  coins = 0;
+  answered = false;
+  questionOrder = shuffle(QUESTIONS);
+  $('coinNum').textContent = '0';
+  $('copyToast').textContent = '';
+  $('cover-screen').classList.add('hidden');
+  $('result-screen').classList.add('hidden');
+  $('game-screen').classList.remove('hidden');
+  showQ();
+}
 
-  $("soundBtn").addEventListener("click", function() { toggleSound(false); });
-  $("startBtn").addEventListener("click", function() {
-    toggleSound(true);
-    playTone(523, 0.1);
-    idx = 0; score = 0; coins = 0;
-    $("coinNum").textContent = 0;
-    $("cover-screen").classList.add("hidden");
-    $("game-screen").classList.remove("hidden");
-    renderQuestion();
+function showQ() {
+  const q = questionOrder[idx];
+  answered = false;
+  $('qCounter').textContent = `第 ${idx + 1} / ${TOTAL_QUESTIONS} 題`;
+  $('qImg').style.visibility = 'visible';
+  $('qImg').src = q.img;
+  $('qImg').alt = q.tag + '情境圖';
+  $('qTag').textContent = q.tag;
+  $('qEn').textContent = q.en;
+  $('qZh').textContent = q.zh;
+  $('tipCard').classList.add('hidden');
+  $('progressBar').style.width = `${(idx / TOTAL_QUESTIONS) * 100}%`;
+  $('progressTrack').setAttribute('aria-valuenow', String(idx));
+  $('nextBtn').textContent = idx === TOTAL_QUESTIONS - 1 ? '查看戰績 ➜' : '下一題 ➜';
+
+  const box = $('options');
+  box.replaceChildren();
+  shuffle(q.opts).forEach(option => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'opt';
+    button.textContent = option;
+    button.addEventListener('click', () => pick(button, option, q));
+    box.appendChild(button);
   });
-  $("nextBtn").addEventListener("click", function() {
-    idx++;
-    if (idx < QUESTIONS.length) renderQuestion();
-    else showResult();
+}
+
+function pick(selectedButton, selectedOption, question) {
+  if (answered) return;
+  answered = true;
+  const buttons = $('options').querySelectorAll('.opt');
+  buttons.forEach(button => {
+    button.disabled = true;
+    if (button.textContent === question.ans) button.classList.add('correct');
   });
-  $("replayBtn").addEventListener("click", function() {
-    idx = 0; score = 0; coins = 0;
-    $("coinNum").textContent = 0;
-    $("copyToast").textContent = "";
-    $("result-screen").classList.add("hidden");
-    $("game-screen").classList.remove("hidden");
-    renderQuestion();
-  });
-  $("copyBtn").addEventListener("click", function() {
-    var txt = "我在《黃毛衣與眼鏡仔日常：情侶英文 5 題挑戰》拿到 " + score + "/5 題（" + coins + " 幸福幣）！\n快來測測你的默契 👇\nhttps://mocoko6213-eng.github.io/english-game/";
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(txt).then(function() {
-        $("copyToast").textContent = "✅ 已複製！快貼到留言區";
-      });
-    } else {
-      $("copyToast").textContent = "✅ 戰績：" + score + "/5";
+
+  if (selectedOption === question.ans) {
+    score += 1;
+    coins += 20;
+    $('coinNum').textContent = String(coins);
+    $('tipTitle').textContent = '✅ 答對了！幸福幣 +20';
+  } else {
+    selectedButton.classList.add('wrong');
+    $('tipTitle').textContent = `💡 正確答案：${question.ans}`;
+  }
+
+  $('progressBar').style.width = `${((idx + 1) / TOTAL_QUESTIONS) * 100}%`;
+  $('progressTrack').setAttribute('aria-valuenow', String(idx + 1));
+  $('tipText').textContent = question.tip;
+  $('tipCard').classList.remove('hidden');
+  $('tipCard').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function getBestScore() {
+  try {
+    const value = Number(localStorage.getItem('coupleEnglishBestScore'));
+    return Number.isFinite(value) ? Math.max(0, Math.min(TOTAL_QUESTIONS, value)) : 0;
+  } catch (error) {
+    return 0;
+  }
+}
+
+function saveBestScore(value) {
+  try {
+    const best = Math.max(getBestScore(), value);
+    localStorage.setItem('coupleEnglishBestScore', String(best));
+    return best;
+  } catch (error) {
+    return value;
+  }
+}
+
+function nextQ() {
+  if (!answered) return;
+  idx += 1;
+  if (idx < TOTAL_QUESTIONS) {
+    showQ();
+    $('game-screen').scrollTo({top:0, behavior:'smooth'});
+    return;
+  }
+  showResult();
+}
+
+function showResult() {
+  $('game-screen').classList.add('hidden');
+  $('result-screen').classList.remove('hidden');
+  $('resScore').textContent = `${score} / ${TOTAL_QUESTIONS}`;
+
+  let title, emoji, description;
+  if (score === 5) {
+    title = '情侶英文滿分王！'; emoji = '👑';
+    description = '太厲害了！你們的日常英文默契滿分！';
+  } else if (score === 4) {
+    title = '默契滿滿！'; emoji = '💖';
+    description = '只差一點點就滿分，再挑戰一次！';
+  } else if (score === 3) {
+    title = '表現不錯！'; emoji = '🌟';
+    description = '已經掌握不少日常英文，繼續加油！';
+  } else if (score >= 1) {
+    title = '一起練習更進步！'; emoji = '🌱';
+    description = '記住剛剛的提示，下次一定會更好！';
+  } else {
+    title = '別灰心，再挑戰一次！'; emoji = '💪';
+    description = '熟悉題目和提示後，再玩一次試試看！';
+  }
+  $('resEmoji').textContent = emoji;
+  $('resTitle').textContent = title;
+  $('resDesc').textContent = `獲得 ${coins} 枚幸福幣！${description}`;
+
+  const previousBest = getBestScore();
+  const best = saveBestScore(score);
+  $('bestScore').textContent = score > previousBest ? `🎉 新紀錄！最高分：${best} / ${TOTAL_QUESTIONS}` : `目前最高分：${best} / ${TOTAL_QUESTIONS}`;
+}
+
+function goHome() {
+  $('result-screen').classList.add('hidden');
+  $('game-screen').classList.add('hidden');
+  $('cover-screen').classList.remove('hidden');
+  $('copyToast').textContent = '';
+}
+
+async function shareResult() {
+  const shareText = `我在《黃毛衣與眼鏡仔日常》拿到 ${score}/${TOTAL_QUESTIONS} 題，獲得 ${coins} 枚幸福幣！一起來挑戰情侶英文！`;
+  const shareData = {title:'黃毛衣與眼鏡仔日常｜情侶英文挑戰', text:shareText, url:location.href};
+  $('copyToast').textContent = '';
+  try {
+    if (navigator.share && navigator.canShare && navigator.canShare(shareData)) {
+      await navigator.share(shareData);
+      $('copyToast').textContent = '已開啟分享功能！';
+      return;
     }
-  });
-});
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(`${shareText}\n${location.href}`);
+      $('copyToast').textContent = '✅ 戰績與網址已複製！';
+      return;
+    }
+    $('copyToast').textContent = '目前瀏覽器不支援自動分享，請複製網址分享。';
+  } catch (error) {
+    if (error.name !== 'AbortError') $('copyToast').textContent = '分享未成功，請稍後再試。';
+  }
+}
 </script>
 </body>
 </html>
