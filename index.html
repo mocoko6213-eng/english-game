@@ -1,689 +1,374 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>黃毛衣與眼鏡仔日常：情侶英文 5 題挑戰</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
-  <style>
-    /* 全局樣式與字體 */
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>黃毛衣與眼鏡仔日常｜情侶英文 5 題挑戰</title>
+<style>
+:root{
+  color-scheme:light;
+  --navy:#23345b;
+  --cream:#fff8e8;
+  --card:#fffdf7;
+  --border:#edd79c;
+  --yellow:#ffd454;
+  --green:#3cb043;
+  --green-dark:#247a2a;
+  --red:#e05252;
+  --muted:#5a6b8c;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%;background:#182238;font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center}
 
-    body {
-      font-family: 'Noto Sans TC', 'Fredoka', -apple-system, BlinkMacSystemFont, sans-serif;
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      background: linear-gradient(135deg, #F5EFE2 0%, #E6EEF8 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow-x: hidden;
-    }
+/* 9:16 直向手機框 */
+.app{
+  position:relative;
+  width:100%;
+  height:100%;
+  max-width:440px;
+  max-height:920px;
+  background:var(--cream);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  box-shadow:0 20px 60px rgba(0,0,0,.45);
+}
+@media(min-width:460px){
+  .app{border-radius:28px;height:94vh}
+}
 
-    /* 9:16 直向手機框（手機滿版，電腦版置中卡片） */
-    .phone-frame {
-      position: relative;
-      width: 100%;
-      min-height: 100vh;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      background-color: #FAF6EE;
-    }
+/* 右上角音效/音樂開關 */
+.sound-btn{
+  position:absolute;
+  top:16px;
+  right:16px;
+  z-index:30;
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  border:3px solid #fff;
+  background:rgba(35,52,91,.78);
+  color:#fff;
+  font-size:22px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  box-shadow:0 4px 12px rgba(0,0,0,.25);
+  backdrop-filter:blur(4px);
+}
+.sound-btn:active{transform:scale(.92)}
 
-    @media (min-width: 520px) {
-      .phone-frame {
-        width: 400px;
-        height: 780px;
-        min-height: auto;
-        border-radius: 36px;
-        box-shadow:
-          0 24px 60px rgba(30, 58, 95, 0.22),
-          0 0 0 8px #FFFFFF;
-      }
-    }
+/* 封面畫面（100% 呈現 cover.jpg） */
+.screen{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  transition:opacity .3s ease,transform .3s ease;
+}
+.screen.hidden{opacity:0;pointer-events:none;transform:scale(.98)}
 
-    /* 封面背景圖片：滿版填滿 9:16 卡片 */
-    .cover-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 1;
-    }
+#cover-screen{
+  background:url("cover.jpg") center/cover no-repeat #23345b;
+  justify-content:flex-end;
+  align-items:center;
+  padding:0 24px calc(44px + env(safe-area-inset-bottom,0px));
+}
+.start-btn{
+  width:82%;
+  max-width:290px;
+  padding:16px 24px;
+  font-size:24px;
+  font-weight:900;
+  letter-spacing:2px;
+  color:#fff;
+  background:linear-gradient(180deg,#5ad44e 0%,#2ea335 100%);
+  border:4px solid #fff;
+  border-radius:999px;
+  cursor:pointer;
+  box-shadow:0 8px 0 var(--green-dark),0 14px 28px rgba(0,0,0,.35);
+  text-shadow:0 2px 4px rgba(0,0,0,.28);
+  transition:transform .08s,box-shadow .08s;
+}
+.start-btn:active{
+  transform:translateY(5px);
+  box-shadow:0 3px 0 var(--green-dark),0 6px 14px rgba(0,0,0,.3);
+}
+.cover-hint{
+  margin-top:14px;
+  padding:5px 14px;
+  border-radius:999px;
+  background:rgba(255,255,255,.88);
+  color:var(--navy);
+  font-size:13px;
+  font-weight:800;
+  box-shadow:0 2px 8px rgba(0,0,0,.15);
+}
 
-    /* 找不到 cover.jpg 時的乾淨暖黃漸層淡藍預留底圖 */
-    .cover-fallback {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, #CBE8F6 0%, #EBF5FA 45%, #FFF3C4 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      text-align: center;
-      z-index: 0;
-    }
+/* 遊戲畫面 */
+#game-screen{
+  background:linear-gradient(180deg,#fff3d4 0%,#fffdf8 100%);
+  padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(18px + env(safe-area-inset-bottom,0px));
+  overflow-y:auto;
+}
+.topbar{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding-right:52px;
+  margin-bottom:10px;
+}
+.badge{
+  background:var(--navy);
+  color:#fff;
+  font-size:13px;
+  font-weight:800;
+  padding:6px 12px;
+  border-radius:999px;
+  white-space:nowrap;
+}
+.coin-pill{
+  background:#ffe9ac;
+  border:2px solid #f0cb6d;
+  color:var(--navy);
+  font-size:13px;
+  font-weight:900;
+  padding:5px 12px;
+  border-radius:999px;
+  white-space:nowrap;
+}
+.progress{
+  height:10px;
+  background:#f0e2bd;
+  border-radius:999px;
+  overflow:hidden;
+  margin-bottom:12px;
+}
+.progress-bar{
+  height:100%;
+  width:20%;
+  background:linear-gradient(90deg,#ffb84d,#ff7a59);
+  border-radius:999px;
+  transition:width .35s ease;
+}
 
-    /* 封面立體綠色「開始遊戲」按鈕（微彈跳動畫） */
-    @keyframes subtleBounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
-    }
+.scene-card{
+  position:relative;
+  width:100%;
+  aspect-ratio:4/3;
+  border-radius:22px;
+  overflow:hidden;
+  border:4px solid #fff;
+  box-shadow:0 8px 20px rgba(35,52,91,.14);
+  background:#f7e8c4;
+  margin-bottom:12px;
+}
+.scene-card img{width:100%;height:100%;object-fit:cover;display:block}
+.scene-tag{
+  position:absolute;
+  bottom:10px;
+  left:10px;
+  background:rgba(35,52,91,.82);
+  color:#fff;
+  font-size:12px;
+  font-weight:800;
+  padding:5px 12px;
+  border-radius:999px;
+}
 
-    .btn-start-green {
-      position: relative;
-      background: linear-gradient(180deg, #65E04B 0%, #28A745 60%, #1E8735 100%);
-      color: #FFFFFF;
-      border: 4px solid #F3C463;
-      box-shadow:
-        0 7px 0 #146427,
-        0 14px 28px rgba(0, 0, 0, 0.32),
-        inset 0 3px 0 rgba(255, 255, 255, 0.55);
-      text-shadow: 0 2px 0 #146427;
-      animation: subtleBounce 2.2s ease-in-out infinite;
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-      overflow: hidden;
-    }
+.q-box{
+  background:var(--card);
+  border:2px solid var(--border);
+  border-radius:20px;
+  padding:14px 16px;
+  margin-bottom:12px;
+  box-shadow:0 4px 12px rgba(35,52,91,.06);
+}
+.q-en{
+  font-size:21px;
+  font-weight:900;
+  color:var(--navy);
+  line-height:1.35;
+  margin:0 0 6px;
+}
+.q-zh{
+  font-size:14px;
+  font-weight:700;
+  color:var(--muted);
+  margin:0;
+}
+.blank{
+  display:inline-block;
+  min-width:74px;
+  padding:0 8px;
+  border-bottom:3px solid #ff8c42;
+  color:#e0621b;
+  text-align:center;
+}
 
-    .btn-start-green::before {
-      content: '';
-      position: absolute;
-      top: 4px;
-      left: 16px;
-      right: 16px;
-      height: 38%;
-      border-radius: 999px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.05) 100%);
-      pointer-events: none;
-    }
+.options{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-bottom:12px;
+}
+.opt{
+  font:inherit;
+  font-size:16px;
+  font-weight:800;
+  color:var(--navy);
+  background:#fff;
+  border:2.5px solid #e6d39f;
+  border-radius:16px;
+  padding:13px 10px;
+  cursor:pointer;
+  box-shadow:0 3px 0 #e6d39f;
+  transition:transform .08s,background .15s,border-color .15s;
+}
+.opt:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #e6d39f}
+.opt.correct{background:#dff7e1;border-color:#34a853;color:#146c2e;box-shadow:0 3px 0 #34a853}
+.opt.wrong{background:#fde4e4;border-color:#e05252;color:#9b1c1c;box-shadow:0 3px 0 #e05252}
+.opt:disabled{cursor:default}
 
-    .btn-start-green:active {
-      animation: none;
-      transform: translateY(4px) scale(0.98);
-      box-shadow:
-        0 2px 0 #146427,
-        0 6px 14px rgba(0, 0, 0, 0.25);
-    }
+/* 英文小知識卡片 */
+.tip-card{
+  background:#fff8dc;
+  border:2.5px solid #f0cb6d;
+  border-radius:18px;
+  padding:13px 14px;
+  margin-top:4px;
+  animation:popUp .25s ease;
+}
+.tip-card.hidden{display:none}
+.tip-title{font-size:14px;font-weight:900;color:var(--navy);margin:0 0 4px}
+.tip-text{font-size:13.5px;font-weight:700;color:#4a5568;line-height:1.5;margin:0 0 10px}
+.next-btn{
+  width:100%;
+  padding:13px;
+  font-size:17px;
+  font-weight:900;
+  color:#fff;
+  background:var(--navy);
+  border:none;
+  border-radius:14px;
+  cursor:pointer;
+}
+.next-btn:active{transform:scale(.98)}
 
-    /* 遊戲內按鈕樣式 */
-    .btn-primary {
-      background: linear-gradient(180deg, #FDE047 0%, #F59E0B 100%);
-      color: #1E3A5F;
-      border: 2.5px solid #FFFFFF;
-      box-shadow: 0 5px 0 #B45309, 0 8px 18px rgba(180, 83, 9, 0.2);
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-    }
-    .btn-primary:active {
-      transform: translateY(3px);
-      box-shadow: 0 2px 0 #B45309;
-    }
+/* 結算畫面 */
+#result-screen{
+  background:linear-gradient(180deg,#fff3d4 0%,#ffe7b0 100%);
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  text-align:center;
+}
+.result-card{
+  width:100%;
+  background:#fffdf7;
+  border:4px solid #fff;
+  border-radius:28px;
+  padding:26px 20px;
+  box-shadow:0 12px 30px rgba(35,52,91,.16);
+}
+.res-emoji{font-size:52px;margin-bottom:6px}
+.res-title{font-size:24px;font-weight:900;color:var(--navy);margin:0 0 6px}
+.res-score{font-size:40px;font-weight:900;color:#e0621b;margin:4px 0 8px}
+.res-desc{font-size:15px;font-weight:700;color:var(--muted);line-height:1.55;margin:0 0 18px}
+.res-btn{
+  width:100%;
+  padding:14px;
+  margin-top:10px;
+  font-size:17px;
+  font-weight:900;
+  border-radius:16px;
+  border:none;
+  cursor:pointer;
+}
+.btn-copy{background:#ff8fa3;color:#fff;box-shadow:0 4px 0 #d9647a}
+.btn-replay{background:var(--navy);color:#fff;box-shadow:0 4px 0 #15213d}
+.toast{font-size:13px;font-weight:800;color:#1b7a43;min-height:18px;margin-top:8px}
 
-    .btn-option {
-      background-color: #FFFFFF;
-      color: #1E3A5F;
-      border: 2.5px solid #E5DEC9;
-      box-shadow: 0 4px 0 #E5DEC9;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
-    }
-    .btn-option:hover:not(:disabled) {
-      border-color: #F59E0B;
-      background-color: #FFFDF7;
-    }
-    .btn-option:active:not(:disabled) {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #E5DEC9;
-    }
-    .btn-option.correct {
-      background-color: #E6F6EC;
-      border-color: #34A853;
-      color: #14532D;
-      box-shadow: 0 4px 0 #34A853;
-    }
-    .btn-option.wrong {
-      background-color: #FDECE7;
-      border-color: #E27D60;
-      color: #7F1D1D;
-      box-shadow: 0 4px 0 #E27D60;
-    }
-    .btn-option.dimmed {
-      opacity: 0.48;
-    }
-
-    /* 英文填空底線槽 */
-    .blank-slot {
-      display: inline-block;
-      min-width: 72px;
-      padding: 1px 10px;
-      margin: 0 3px;
-      border-radius: 10px;
-      background-color: #FEF3C7;
-      border: 2.5px dashed #F59E0B;
-      color: #B45309;
-      font-weight: 800;
-      text-align: center;
-      transition: all 0.25s ease;
-    }
-    .blank-slot.filled-correct {
-      background-color: #DCFCE7;
-      border: 2.5px solid #22C55E;
-      color: #15803D;
-      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    .blank-slot.filled-wrong {
-      background-color: #FEE2E2;
-      border: 2.5px solid #EF4444;
-      color: #B91C1C;
-      animation: shake 0.35s ease;
-    }
-
-    @keyframes popIn {
-      0% { transform: scale(0.84); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-    @keyframes slideUp {
-      0% { transform: translateY(18px); opacity: 0; }
-      100% { transform: translateY(0); opacity: 1; }
-    }
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-5px); }
-      75% { transform: translateX(5px); }
-    }
-
-    .animate-pop { animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
-    .animate-slide-up { animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-  </style>
+@keyframes popUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+</style>
 </head>
 <body>
-  <div class="phone-frame">
-    <!-- 右上角極簡靜音/開啟音效開關 -->
-    <button
-      id="soundToggleBtn"
-      aria-label="切換音效"
-      class="absolute top-3.5 right-3.5 z-40 w-10 h-10 rounded-full bg-white/85 backdrop-blur-sm border border-white shadow-md flex items-center justify-center text-lg active:scale-95 transition cursor-pointer"
-    >
-      <span id="soundIcon">🔊</span>
-    </button>
+<div class="app">
+  <!-- 右上角音效／背景音樂開關 -->
+  <button id="soundBtn" class="sound-btn" aria-label="音樂與音效開關">🔇</button>
 
-    <!-- ==================== 1. 封面畫面（100% 圖片導向，無多餘雜物與登入） ==================== -->
-    <section id="coverScreen" class="relative flex-1 flex flex-col justify-end items-center pb-12 px-7 overflow-hidden">
-      <!-- 找不到 cover.jpg 時的乾淨預留底圖 -->
-      <div class="cover-fallback">
-        <p class="text-[#1E3A5F] font-black text-xl mb-2">黃毛衣與眼鏡仔日常</p>
-        <p class="text-[#5B6E90] font-bold text-sm bg-white/80 px-4 py-2 rounded-full border border-white shadow-sm">
-          請將封面圖命名為 cover.jpg 放在同資料夾
-        </p>
-      </div>
+  <!-- 1. 封面畫面 -->
+  <section id="cover-screen" class="screen">
+    <button id="startBtn" class="start-btn">開始遊戲</button>
+    <div class="cover-hint">免登入・直接玩 5 題情侶英文</div>
+  </section>
 
-      <!-- 滿版 3D 封面圖片 -->
-      <img
-        src="cover.jpg"
-        alt="黃毛衣與眼鏡仔日常封面"
-        class="cover-img"
-        onerror="this.style.display='none'"
-      />
-
-      <!-- 底部置中浮動立體綠色「開始遊戲」按鈕 -->
-      <button
-        id="startBtn"
-        class="btn-start-green relative z-20 w-full max-w-[270px] py-4 rounded-full text-[24px] font-black tracking-widest flex items-center justify-center gap-2 cursor-pointer"
-      >
-        <span>開始遊戲</span>
-      </button>
-    </section>
-
-    <!-- ==================== 2. 遊戲畫面（5 題情侶英文挑戰） ==================== -->
-    <section id="gameScreen" class="hidden relative z-30 flex-1 flex flex-col px-4 pt-4 pb-5 overflow-y-auto no-scrollbar bg-[#FAF6EE]">
-      <!-- 頂部進度條 (1/5 ~ 5/5) 與幸福幣計數器 -->
-      <div class="pr-12 mb-3">
-        <div class="flex items-center justify-between text-xs font-black text-[#1E3A5F] mb-1.5">
-          <span id="progressLabel" class="bg-white px-3 py-1 rounded-full border border-[#E5DEC9] shadow-sm">1 / 5</span>
-          <span id="coinLabel" class="bg-[#FEF3C7] text-[#B45309] px-3 py-1 rounded-full border border-[#FCD34D] shadow-sm">🪙 0 幸福幣</span>
-        </div>
-        <div class="w-full h-2.5 bg-white rounded-full overflow-hidden border border-[#E5DEC9]">
-          <div id="progressBar" class="h-full bg-gradient-to-r from-[#F59E0B] to-[#FCD34D] rounded-full transition-all duration-300" style="width: 20%;"></div>
-        </div>
-      </div>
-
-      <!-- 題目卡片（含 4:3 圓角 3D 插圖） -->
-      <div class="bg-white rounded-3xl p-3.5 border-2 border-[#EFE8D5] shadow-sm mb-3">
-        <!-- 4:3 圖片容器 -->
-        <div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-gradient-to-br from-[#EAF4FA] to-[#FFF4D2] mb-3 border border-[#EFE8D5]">
-          <div id="imgFallback" class="absolute inset-0 flex flex-col items-center justify-center text-center p-4">
-            <span class="text-3xl mb-1">🖼️</span>
-            <span id="imgFallbackText" class="text-xs font-bold text-[#5B6E90]">請將圖片命名為 q1.jpg 放在同資料夾</span>
-          </div>
-          <img
-            id="questionImg"
-            src="q1.jpg"
-            alt="情境插圖"
-            class="relative z-10 w-full h-full object-cover"
-          />
-        </div>
-
-        <!-- 英文挖空句子 -->
-        <div class="bg-[#FAF6EE] rounded-2xl px-3 py-3 border border-[#EFE8D5] text-center">
-          <p id="englishSentence" class="text-[20px] font-black text-[#1E3A5F] leading-snug"></p>
-        </div>
-      </div>
-
-      <!-- 4 個選項按鈕 (2x2 格線，簡潔好按) -->
-      <div id="optionsContainer" class="grid grid-cols-2 gap-2.5 mb-3"></div>
-
-      <!-- 答題後滑出的英文小知識卡片 -->
-      <div id="feedbackCard" class="hidden animate-slide-up rounded-3xl p-3.5 border-2 shadow-md mt-auto">
-        <div class="flex items-center gap-2 mb-1.5">
-          <span id="feedbackEmoji" class="text-xl leading-none">🎉</span>
-          <p id="feedbackHeading" class="font-black text-sm text-[#1E3A5F]"></p>
-        </div>
-        <p id="knowledgeText" class="text-[13px] text-[#1E3A5F] leading-relaxed bg-white/85 rounded-2xl p-2.5 mb-3"></p>
-        <button id="nextBtn" class="btn-primary w-full py-3 rounded-2xl text-base font-black tracking-wide cursor-pointer">
-          下一題 ➜
-        </button>
-      </div>
-    </section>
-
-    <!-- ==================== 3. 結算畫面 ==================== -->
-    <section id="resultScreen" class="hidden relative z-30 flex-1 flex flex-col items-center justify-center px-5 py-6 text-center bg-[#FAF6EE]">
-      <div class="animate-pop w-full bg-white rounded-3xl p-6 border-2 border-[#EFE8D5] shadow-lg mb-5">
-        <div id="resultEmoji" class="text-6xl mb-2">👑</div>
-        <p class="text-xs font-black text-[#5B6E90] tracking-widest mb-1">挑戰完成</p>
-
-        <div class="flex items-baseline justify-center gap-1 mb-2">
-          <span id="finalScore" class="text-5xl font-black text-[#1E3A5F]">5</span>
-          <span class="text-lg font-bold text-[#5B6E90]">/ 5 題</span>
-        </div>
-
-        <div class="inline-block bg-[#FEF3C7] text-[#B45309] border-2 border-[#FCD34D] font-black text-base px-4 py-1 rounded-full mb-3">
-          <span id="rankTitle">同居英語王</span>
-        </div>
-
-        <p class="text-sm font-bold text-[#1E3A5F] mb-3">
-          共獲得 <span id="finalCoins" class="text-[#B45309] font-black text-lg">100</span> 🪙 幸福幣
-        </p>
-
-        <!-- 每題結果小星星 -->
-        <div id="resultStars" class="flex items-center justify-center gap-2.5 bg-[#FAF6EE] rounded-2xl py-2.5 px-4 border border-[#EFE8D5]"></div>
-      </div>
-
-      <div class="w-full flex flex-col gap-3">
-        <button
-          id="copyBtn"
-          class="btn-primary w-full py-3.5 rounded-full text-base font-black flex items-center justify-center gap-2 cursor-pointer"
-        >
-          <span>一鍵複製戰績</span>
-          <span>📋</span>
-        </button>
-        <button
-          id="restartBtn"
-          class="w-full py-3.5 rounded-full bg-[#28A745] text-white border-2 border-white shadow-[0_5px_0_#146427] text-base font-black active:translate-y-1 transition flex items-center justify-center gap-2 cursor-pointer"
-        >
-          <span>再玩一次</span>
-          <span>🔄</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- 柔和提示 Toast（取代 alert） -->
-    <div
-      id="toast"
-      class="pointer-events-none opacity-0 translate-y-4 transition-all duration-200 absolute bottom-5 left-1/2 -translate-x-1/2 z-50 bg-[#1E3A5F] text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg whitespace-nowrap"
-    >
-      已複製戰績！
+  <!-- 2. 遊戲畫面 -->
+  <section id="game-screen" class="screen hidden">
+    <div class="topbar">
+      <div class="badge" id="qCounter">第 1 / 5 題</div>
+      <div class="coin-pill">💛 幸福幣 <span id="coinNum">0</span></div>
     </div>
-  </div>
+    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
 
-  <script>
-    // ==================== 5 題情侶英文挑戰題庫 ====================
-    const QUESTIONS = [
-      {
-        img: 'q1.jpg',
-        before: '"Don\'t ',
-        after: ' the blanket!"',
-        options: ['hog', 'eat', 'wash', 'fold'],
-        answer: 'hog',
-        tip: 'hog 是『獨佔、霸佔』的意思，搶棉被最實用：Don\'t hog the blanket!（別霸佔棉被！）'
-      },
-      {
-        img: 'q2.jpg',
-        before: '"Did you ',
-        after: ' my cake?"',
-        options: ['read', 'eat', 'fly', 'sing'],
-        answer: 'eat',
-        tip: '抓包另一半偷吃甜點，直接問 Did you eat my cake?（你吃掉我的蛋糕了嗎？）'
-      },
-      {
-        img: 'q3.jpg',
-        before: '"It\'s your ',
-        after: ' to wash the dishes."',
-        options: ['turn', 'bed', 'cup', 'cat'],
-        answer: 'turn',
-        tip: 'It\'s your turn 意思是『輪到你了』，猜拳輸了洗碗必備句！'
-      },
-      {
-        img: 'q4.jpg',
-        before: '"Can you take one ',
-        after: ' photo?"',
-        options: ['more', 'blue', 'fast', 'cold'],
-        answer: 'more',
-        tip: 'one more 就是『再一個／再一張』，公園拍照永遠拍不完的經典台詞。'
-      },
-      {
-        img: 'q5.jpg',
-        before: '"Happy ',
-        after: ' Year!"',
-        options: ['New', 'Hot', 'Big', 'Old'],
-        answer: 'New',
-        tip: 'Happy New Year! 新年快樂！跨年一起看煙火最溫暖的一句話。'
-      }
-    ];
+    <div class="scene-card">
+      <img id="qImg" src="q1.jpg" alt="情侶日常情境圖">
+      <div class="scene-tag" id="qTag">情境 1</div>
+    </div>
 
-    // ==================== 狀態管理 ====================
-    let currentIndex = 0;
-    let correctCount = 0;
-    let coins = 0;
-    let answered = false;
-    let history = [];
-    let isMuted = false;
-    let audioCtx = null;
+    <div class="q-box">
+      <p class="q-en" id="qEn"></p>
+      <p class="q-zh" id="qZh"></p>
+    </div>
 
-    // DOM 元素
-    const soundToggleBtn = document.getElementById('soundToggleBtn');
-    const soundIcon = document.getElementById('soundIcon');
-    const coverScreen = document.getElementById('coverScreen');
-    const gameScreen = document.getElementById('gameScreen');
-    const resultScreen = document.getElementById('resultScreen');
+    <div class="options" id="options"></div>
 
-    const progressLabel = document.getElementById('progressLabel');
-    const coinLabel = document.getElementById('coinLabel');
-    const progressBar = document.getElementById('progressBar');
-    const questionImg = document.getElementById('questionImg');
-    const imgFallbackText = document.getElementById('imgFallbackText');
-    const englishSentence = document.getElementById('englishSentence');
-    const optionsContainer = document.getElementById('optionsContainer');
+    <div class="tip-card hidden" id="tipCard">
+      <p class="tip-title" id="tipTitle"></p>
+      <p class="tip-text" id="tipText"></p>
+      <button class="next-btn" id="nextBtn">下一題 ➜</button>
+    </div>
+  </section>
 
-    const feedbackCard = document.getElementById('feedbackCard');
-    const feedbackEmoji = document.getElementById('feedbackEmoji');
-    const feedbackHeading = document.getElementById('feedbackHeading');
-    const knowledgeText = document.getElementById('knowledgeText');
-    const nextBtn = document.getElementById('nextBtn');
+  <!-- 3. 結算畫面 -->
+  <section id="result-screen" class="screen hidden">
+    <div class="result-card">
+      <div class="res-emoji" id="resEmoji">🏆</div>
+      <h2 class="res-title" id="resTitle">默契滿分情侶！</h2>
+      <div class="res-score" id="resScore">5 / 5</div>
+      <p class="res-desc" id="resDesc"></p>
+      <button class="res-btn btn-copy" id="copyBtn">📋 一鍵複製戰績去留言區</button>
+      <button class="res-btn btn-replay" id="replayBtn">🔄 再玩一次</button>
+      <div class="toast" id="copyToast"></div>
+    </div>
+  </section>
+</div>
 
-    const resultEmoji = document.getElementById('resultEmoji');
-    const finalScore = document.getElementById('finalScore');
-    const rankTitle = document.getElementById('rankTitle');
-    const finalCoins = document.getElementById('finalCoins');
-    const resultStars = document.getElementById('resultStars');
-    const toast = document.getElementById('toast');
+<!-- 背景音樂（檔名需為 bgm.mp3，放在同一個資料夾） -->
+<audio id="bgm" src="bgm.mp3" loop preload="auto"></audio>
 
-    // 圖片載入失敗時優雅退回顯示檔名提示
-    questionImg.addEventListener('error', () => {
-      questionImg.style.display = 'none';
-    });
-    questionImg.addEventListener('load', () => {
-      questionImg.style.display = 'block';
-    });
-
-    // ==================== Web Audio API 音效 ====================
-    function getAudioCtx() {
-      if (!audioCtx) {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (Ctx) audioCtx = new Ctx();
-      }
-      if (audioCtx && audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
-      return audioCtx;
-    }
-
-    function playSound(type) {
-      if (isMuted) return;
-      const ctx = getAudioCtx();
-      if (!ctx) return;
-      const now = ctx.currentTime;
-
-      if (type === 'click') {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(620, now);
-        osc.frequency.exponentialRampToValueAtTime(840, now + 0.08);
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(0.15, now + 0.015);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.14);
-      } else if (type === 'correct') {
-        [523.25, 659.25, 783.99].forEach((freq, i) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(freq, now + i * 0.075);
-          gain.gain.setValueAtTime(0.001, now + i * 0.075);
-          gain.gain.exponentialRampToValueAtTime(0.16, now + i * 0.075 + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.075 + 0.26);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + i * 0.075);
-          osc.stop(now + i * 0.075 + 0.28);
-        });
-      } else if (type === 'wrong') {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(210, now);
-        osc.frequency.exponentialRampToValueAtTime(145, now + 0.22);
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(0.1, now + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.28);
-      }
-    }
-
-    let toastTimer = null;
-    function showToast(msg) {
-      toast.textContent = msg;
-      toast.classList.remove('opacity-0', 'translate-y-4');
-      toast.classList.add('opacity-100', 'translate-y-0');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-4');
-        toast.classList.remove('opacity-100', 'translate-y-0');
-      }, 2200);
-    }
-
-    // ==================== 遊戲流程 ====================
-    function startGame() {
-      currentIndex = 0;
-      correctCount = 0;
-      coins = 0;
-      history = [];
-      coverScreen.classList.add('hidden');
-      resultScreen.classList.add('hidden');
-      gameScreen.classList.remove('hidden');
-      renderQuestion();
-    }
-
-    function renderQuestion() {
-      answered = false;
-      const q = QUESTIONS[currentIndex];
-
-      progressLabel.textContent = `${currentIndex + 1} / ${QUESTIONS.length}`;
-      coinLabel.textContent = `🪙 ${coins} 幸福幣`;
-      progressBar.style.width = `${((currentIndex + 1) / QUESTIONS.length) * 100}%`;
-
-      imgFallbackText.textContent = `請將圖片命名為 ${q.img} 放在同資料夾`;
-      questionImg.style.display = 'block';
-      questionImg.src = q.img;
-
-      englishSentence.innerHTML = `${q.before}<span id="blankSlot" class="blank-slot">___</span>${q.after}`;
-      feedbackCard.classList.add('hidden');
-
-      optionsContainer.innerHTML = '';
-      q.options.forEach((word) => {
-        const btn = document.createElement('button');
-        btn.className = 'btn-option w-full py-3.5 px-3 rounded-2xl font-black text-lg text-center cursor-pointer';
-        btn.textContent = word;
-        btn.dataset.word = word;
-        btn.addEventListener('click', () => handleAnswer(word, btn));
-        optionsContainer.appendChild(btn);
-      });
-    }
-
-    function handleAnswer(selectedWord, clickedBtn) {
-      if (answered) return;
-      answered = true;
-
-      const q = QUESTIONS[currentIndex];
-      const isCorrect = selectedWord === q.answer;
-      const blankSlot = document.getElementById('blankSlot');
-      const allBtns = optionsContainer.querySelectorAll('button');
-
-      history.push(isCorrect);
-
-      allBtns.forEach((btn) => {
-        btn.disabled = true;
-        if (btn.dataset.word === q.answer) {
-          btn.classList.add('correct');
-        } else if (btn === clickedBtn && !isCorrect) {
-          btn.classList.add('wrong');
-        } else {
-          btn.classList.add('dimmed');
-        }
-      });
-
-      if (isCorrect) {
-        correctCount++;
-        coins += 20;
-        coinLabel.textContent = `🪙 ${coins} 幸福幣`;
-        blankSlot.textContent = q.answer;
-        blankSlot.classList.add('filled-correct');
-        playSound('correct');
-
-        feedbackCard.className = 'animate-slide-up rounded-3xl p-3.5 border-2 border-[#34A853] bg-[#E6F6EC] shadow-md mt-auto';
-        feedbackEmoji.textContent = '🎉';
-        feedbackHeading.textContent = '答對囉！+20 幸福幣';
-      } else {
-        blankSlot.textContent = q.answer;
-        blankSlot.classList.add('filled-wrong');
-        playSound('wrong');
-
-        feedbackCard.className = 'animate-slide-up rounded-3xl p-3.5 border-2 border-[#E27D60] bg-[#FDECE7] shadow-md mt-auto';
-        feedbackEmoji.textContent = '🥺';
-        feedbackHeading.textContent = `差一點！正解是 ${q.answer}`;
-      }
-
-      knowledgeText.textContent = q.tip;
-      nextBtn.textContent = currentIndex === QUESTIONS.length - 1 ? '查看結算 🏆' : '下一題 ➜';
-      feedbackCard.classList.remove('hidden');
-
-      setTimeout(() => {
-        feedbackCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }, 60);
-    }
-
-    function showResult() {
-      gameScreen.classList.add('hidden');
-      resultScreen.classList.remove('hidden');
-
-      finalScore.textContent = correctCount;
-      finalCoins.textContent = coins;
-
-      let emoji = '👑';
-      let title = '天生一對英語王';
-      if (correctCount >= 3 && correctCount <= 4) {
-        emoji = '💛';
-        title = '默契滿分情侶';
-      } else if (correctCount <= 2) {
-        emoji = '🤗';
-        title = '需要抱抱複習組';
-      }
-
-      resultEmoji.textContent = emoji;
-      rankTitle.textContent = title;
-
-      resultStars.innerHTML = history
-        .map(
-          (ok, idx) => `
-          <div class="flex flex-col items-center gap-0.5">
-            <span class="text-xl">${ok ? '⭐' : '🤍'}</span>
-            <span class="text-[10px] font-bold text-[#5B6E90]">Q${idx + 1}</span>
-          </div>
-        `
-        )
-        .join('');
-    }
-
-    function copyResult() {
-      const starRow = history.map((ok) => (ok ? '⭐' : '🤍')).join('');
-      const title = rankTitle.textContent;
-      const text = `我在「黃毛衣與眼鏡仔日常：情侶英文 5 題挑戰」答對 ${correctCount}/5 題！\n稱號：【${title}】🪙 ${coins} 幸福幣\n戰績：${starRow}\n你也能全對嗎？💛`;
-
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        showToast('已複製戰績！快去留言區分享💛');
-      } catch (err) {
-        showToast('複製失敗，請手動截圖分享喔！');
-      }
-      document.body.removeChild(textarea);
-    }
-
-    // ==================== 事件監聽 ====================
-    soundToggleBtn.addEventListener('click', () => {
-      isMuted = !isMuted;
-      soundIcon.textContent = isMuted ? '🔇' : '🔊';
-      if (!isMuted) playSound('click');
-      showToast(isMuted ? '已靜音' : '已開啟音效');
-    });
-
-    document.getElementById('startBtn').addEventListener('click', () => {
-      getAudioCtx();
-      playSound('click');
-      startGame();
-    });
-
-    nextBtn.addEventListener('click', () => {
-      playSound('click');
-      if (currentIndex < QUESTIONS.length - 1) {
-        currentIndex++;
-        renderQuestion();
-      } else {
-        showResult();
-      }
-    });
-
-    document.getElementById('copyBtn').addEventListener('click', () => {
-      playSound('click');
-      copyResult();
-    });
-
-    document.getElementById('restartBtn').addEventListener('click', () => {
-      playSound('click');
-      startGame();
-    });
-  </script>
-</body>
-</html>
+<script>
+const QUESTIONS = [
+  {
+    img: "q1.jpg",
+    tag: "臥室・搶棉被大戰",
+    en: "Don't ___ the blanket!",
+    zh: "別把棉被整個霸佔過去啦！",
+    options: ["hog", "dog", "eat", "drop"],
+    answer: "hog",
+    tip: "「hog」除了指豬，當動詞就是「獨佔、霸佔不分享」！像搶棉被、霸佔沙發都可以用：Don't hog the blanket / sofa!"
+  },
+  {
+    img: "q2.jpg",
+    tag: "廚房・半夜偷吃消夜",
+    en: "Did you ___ the last piece of cake?",
+    zh: "最後一塊蛋糕是不是你偷吃掉了？",
+    options: ["sleep", "finish", "jump", "close"],
+    answer: "finish",
+    tip: "英文問「是不是你把東西吃光／用光了」，最道地的動詞就是 finish（吃光、喝光）！"
+  },
+  {
+    img: "q3.jpg",
+    tag: "水槽前・猜拳決定誰
